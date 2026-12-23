@@ -30,7 +30,7 @@ Otvor http://localhost:3130. Každé spustenie začína s čerstvými dátami. D
 | 4   | Odovzdanie            | Jana       | odkaz na demo (napr. `https://example.com`), potvrdenie dole, „Odoslať projekt“ |
 | 5   | Event naživo          | návštevník | pozri záložky                                                                   |
 | 6   | Spustenie hodnotenia  | Zuzana     | Stav „Hodnotí sa“, „Zmeniť stav“                                                |
-| 7   | Porota                | Peter      | oboduj 2 až 3 projekty                                                          |
+| 7   | Porota                | Peter      | oboduj všetky tri projekty                                                      |
 | 8   | Leaderboard na plátno | návštevník | kláves F                                                                        |
 | 9   | Vyhlásenie            | Zuzana     | „Zverejniť výsledky“                                                            |
 | 10  | Výsledky              | návštevník | nič                                                                             |

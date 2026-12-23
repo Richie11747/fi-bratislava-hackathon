@@ -1,12 +1,13 @@
 "use client";
 
 import { DawnRing } from "@/components/brand/dawn";
+import { dayWord } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { pad2, progressBetween, splitDuration, useNow } from "./use-now";
 
 /**
  * The "dawn = time" motif: light runs around the planet's rim as the target approaches.
- * mode "days": big DD + label + HH:MM:SS. mode "hours": big HH:MM + seconds (lobby).
+ * mode "days": big DD, "dni HH:MM:SS" and the label. mode "hours": big HH:MM + seconds (lobby).
  */
 export function DawnCountdown({
   target,
@@ -44,11 +45,11 @@ export function DawnCountdown({
         ) : mode === "days" ? (
           <>
             <span className="type-display text-[25cqw] leading-[0.85]">{left === null ? "--" : pad2(t.d)}</span>
-            <span className="mt-[2.5cqw] max-w-[46cqw] text-[clamp(10px,2.9cqw,13px)] leading-tight font-semibold tabular-nums">
-              {label}
+            <span className="mt-[2.5cqw] text-[clamp(12px,4.6cqw,20px)] font-medium text-ember tabular-nums">
+              {left === null ? "--:--:--" : `${dayWord(t.d)} ${pad2(t.h)}:${pad2(t.m)}:${pad2(t.s)}`}
             </span>
-            <span className="mt-[1.8cqw] text-[clamp(12px,4.6cqw,20px)] font-medium text-ember tabular-nums">
-              {left === null ? "--:--:--" : `${pad2(t.h)}:${pad2(t.m)}:${pad2(t.s)}`}
+            <span className="mt-[1.8cqw] max-w-[46cqw] text-[clamp(10px,2.9cqw,13px)] leading-tight font-semibold">
+              {label}
             </span>
           </>
         ) : (

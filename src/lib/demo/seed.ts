@@ -175,7 +175,7 @@ export function demoSeedSql(now = new Date()): string {
     );
 
   const liveStart = H(-20);
-  const liveEnd = H(26);
+  const liveEnd = H(28);
   hackathon(
     I.live,
     "fi-bratislava-hackathon",
@@ -290,7 +290,7 @@ export function demoSeedSql(now = new Date()): string {
     ["Hľadanie tímov", "Kto ešte nemá tím, nájde ho v sekcii Tímy.", H(-19), H(-17)],
     ["Mentorské hodiny", "Konzultácie s mentormi.", H(2), H(6)],
     ["Uzávierka odovzdania", "Repozitár, demo a pitch deck.", liveEnd, null],
-    ["Pitche a vyhlásenie výsledkov", "Finalisti pitchujú porote naživo.", H(27), H(29)],
+    ["Pitche a vyhlásenie výsledkov", "Finalisti pitchujú porote naživo.", H(29), H(31)],
   ];
   for (const [title, desc, s, e] of sched)
     out.push(

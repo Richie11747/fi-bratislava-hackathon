@@ -40,12 +40,6 @@ const PURPOSES: React.ReactNode[][] = [
     `${CONTRACT} (odovzdanie ceny)`,
     "podľa zásad partnera",
   ],
-  [
-    "Žiadosť o hostovanie hackathonu",
-    "meno alebo organizácia, odkaz na profil, publikum, nápad a naše rozhodnutie",
-    "opatrenia pred uzavretím zmluvy, čl. 6 ods. 1 písm. b) GDPR",
-    `${retention.applicationYears} rok po rozhodnutí`,
-  ],
   ["Novinky o ďalších hackathonoch", "e-mail, meno", CONSENT, "do odvolania súhlasu"],
   [
     "Zverejnenie záznamov, snímok obrazovky a pitch videí",

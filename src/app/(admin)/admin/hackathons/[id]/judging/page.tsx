@@ -192,7 +192,7 @@ export default async function AdminJudgingPage({ params }: { params: Promise<{ i
                 {ai.ai
                   ? "Generuje model Claude."
                   : ai.demo
-                    ? "Demo režim bez ANTHROPIC_API_KEY: vytvoria sa ukážkové zhrnutia z textu tímu, označené ako ukážka."
+                    ? "V ukážke AI nebeží: zhrnutie sa zloží z textu tímu a je označené ako ukážka."
                     : "Vypnuté: chýba ANTHROPIC_API_KEY."}
               </CardDescription>
               <p className="text-sm tabular-nums" aria-live="polite">

@@ -55,7 +55,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     title: "Porota",
     persona: JUDGE,
     path: "/judge/fi-bratislava-hackathon",
-    todo: "Otvor projekt, oboduj 4 kritériá a ulož. Zopakuj pri ďalšom.",
+    todo: "Oboduj 4 kritériá a ulož. Prejdi tak všetky tri projekty, neohodnotený má 0 bodov.",
   },
   {
     title: "Leaderboard na plátno",
@@ -69,6 +69,16 @@ export const GUIDE_STEPS: GuideStep[] = [
     path: `/admin/hackathons/${DEMO_IDS.live}/judging`,
     todo: "Klikni „Zverejniť výsledky“.",
   },
-  { title: "Výsledky", persona: null, path: `${LIVE}/results`, todo: "Víťaz, poradie a víťazi kategórií sú verejné." },
-  { title: "Certifikát", persona: JANA, path: "/dashboard", todo: "Jana má pri hackathone tlačidlo „Certifikát“." },
+  {
+    title: "Výsledky",
+    persona: null,
+    path: `${LIVE}/results`,
+    todo: "Po vyhlásení (krok 9) je tu víťaz, poradie a víťazi kategórií.",
+  },
+  {
+    title: "Certifikát",
+    persona: JANA,
+    path: "/dashboard",
+    todo: "Po vyhlásení má Jana pri hackathone tlačidlo „Certifikát“.",
+  },
 ];

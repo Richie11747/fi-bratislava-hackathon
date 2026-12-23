@@ -7,5 +7,9 @@ export function formatScore(value: number): string {
 
 /** Slovak number with the right word form: 1 tím, 3 tímy, 5 tímov (0 too). */
 export function counted(n: number, one: string, few: string, many: string): string {
-  return `${n} ${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+  return `${n} ${wordFor(n, one, few, many)}`;
 }
+const wordFor = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+
+/** Next to a number shown on its own: 1 deň, 3 dni, 5 dní. */
+export const dayWord = (n: number) => wordFor(n, "deň", "dni", "dní");
