@@ -1,0 +1,27 @@
+name: Ukážka na Macu
+
+# Apart from the main checks: GitHub often has no free macOS machine, which would leave them unfinished.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  demo:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run demo:build
+      - run: npx playwright install chromium
+      - run: npm run demo:check
