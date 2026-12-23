@@ -24,7 +24,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     title: "Web",
     persona: null,
     path: "/",
-    todo: "Takto vidí hackathon návštevník: cena, termín, kategórie a priebeh.",
+    todo: "Takto vidí hackathon návštevník. Ľudia sú vymyslení a dátumy posunuté tak, aby hackathon bežal práve teraz.",
   },
   {
     title: "Registrácia",

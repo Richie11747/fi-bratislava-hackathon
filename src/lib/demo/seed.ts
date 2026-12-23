@@ -1,7 +1,8 @@
 /**
  * Demo data for local preview without Supabase (see lib/demo/db.ts).
  * Produced as one SQL string so it runs as a single PGlite exec: no request can see a half-seeded DB.
- * Dates are relative to "now", so the live hackathon is always mid-weekend right after a reset.
+ * Dates are relative to "now", so the live hackathon is always half-way through right after a reset
+ * (on a Wednesday it runs Tuesday to Thursday; the guide says that the dates are shifted).
  */
 
 export const DEMO_IDS = {
@@ -297,7 +298,7 @@ export function demoSeedSql(now = new Date()): string {
     );
   const ann: [string, boolean, Date][] = [
     ["Hackathon beží!\nTermín odovzdania vidíte v agende. Nezabudnite nahrať pitch deck v PDF.", true, H(-20)],
-    ["Mentorské hodiny o 2 hodiny\nPeter Hudák a ďalší mentori sú k dispozícii na konzultácie.", false, H(-1)],
+    ["Mentorské hodiny o 2 hodiny\nPeter Hudák a ďalší mentori sú k dispozícii na konzultácie.", false, H(0)],
     ["Ešte hľadáte ľudí?\nTím Zelená Bratislava hľadá backend vývojára.", false, H(-6)],
   ];
   for (const [body, pinned, at] of ann)

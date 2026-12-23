@@ -1,5 +1,6 @@
 /**
- * One command for a meeting: `npm run demo`.
+ * One command for a meeting: `npm run demo`. Also the first thing a stranger runs after downloading the repository,
+ * so it installs the packages when they are missing and explains in plain words what is wrong.
  * Fresh demo data in .meeting-data/ (your .demo-data/ stays untouched), production server, demo guide on.
  * The build lives in .next-demo/, so `npm run dev` and the e2e tests never overwrite it. It is made on the
  * first run, reused while the code stays the same (no internet needed) and rebuilt after a code change.
@@ -7,12 +8,44 @@
  */
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import net from "node:net";
 
 const PORT = Number(process.env.DEMO_PORT ?? 3130);
 const NAME = process.env.DEMO_NAME ? `-${process.env.DEMO_NAME}` : "";
 const DIST = `.next-demo${NAME}`;
 const DATA = `.meeting-data${NAME}`;
 const buildOnly = process.argv.includes("--build");
+
+function stop(message) {
+  console.error(`\n✗ ${message}\n`);
+  process.exit(1);
+}
+
+// same range as "engines" in package.json
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 22 || (major === 22 && minor < 12) || major === 23 || major === 25)
+  stop(`Máš Node.js ${process.versions.node}, treba verziu 24. Stiahni ju z https://nodejs.org a skús to znova.`);
+
+/** Before anything else: a second copy on the same port would wipe the data of the one that is already running. */
+function portIsFree() {
+  return new Promise((resolve) => {
+    const probe = net.createServer();
+    probe.once("error", () => resolve(false));
+    probe.listen(PORT, "localhost", () => probe.close(() => resolve(true)));
+  });
+}
+if (!buildOnly && !(await portIsFree()))
+  stop(
+    `Port ${PORT} je obsadený. Ukážka už asi beží: skús http://localhost:${PORT}, alebo ju v druhom okne vypni (Ctrl+C).`,
+  );
+
+// npm writes this file last, so an interrupted install counts as missing
+if (!fs.existsSync("node_modules/.package-lock.json")) {
+  console.log("Sťahujem balíčky, iba prvýkrát. Trvá to pár minút…");
+  const npm = spawnSync("npm ci --no-audit --no-fund", { stdio: "inherit", shell: true });
+  if (npm.status !== 0) stop("Balíčky sa nepodarilo stiahnuť. Skontroluj internet a spusti npm run demo znova.");
+}
+
 // Empty values win over .env.local: the demo never touches the real database, Supabase, e-mails or the AI API.
 const env = {
   ...process.env,
@@ -23,9 +56,14 @@ const env = {
   NEXT_DIST_DIR: DIST,
   NEXT_PUBLIC_SUPABASE_URL: "",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
+  SUPABASE_SERVICE_ROLE_KEY: "",
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
+  TURNSTILE_SECRET_KEY: "",
+  SENTRY_DSN: "",
   RESEND_API_KEY: "",
   DISCORD_WEBHOOK_URL: "",
   ANTHROPIC_API_KEY: "",
+  NEXT_TELEMETRY_DISABLED: "1",
   NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`,
 };
 const next = "node_modules/next/dist/bin/next";
@@ -41,9 +79,9 @@ function buildIsStale() {
 }
 
 if (buildOnly || buildIsStale()) {
-  console.log("Pripravujem ukážku (build)…");
+  console.log("Pripravujem ukážku, asi minútu alebo dve…");
   const status = spawnSync(process.execPath, [next, "build"], { stdio: "inherit", env }).status ?? 1;
-  if (status !== 0) process.exit(status);
+  if (status !== 0) stop("Ukážku sa nepodarilo pripraviť, dôvod je vo výpise vyššie.");
 }
 if (buildOnly) process.exit(0);
 

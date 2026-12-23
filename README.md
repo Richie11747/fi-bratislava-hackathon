@@ -8,18 +8,35 @@ _A web platform for running an online hackathon end to end: registration, teams,
 
 > **Stav: ukážka.** Projekt je pripravený pre Founder Institute Bratislava, ktorý zatiaľ písomne nepotvrdil názov ani cenu. Nie je to oficiálny web Founder Institute. Ostrá registrácia je preto v kóde vypnutá ([prečo a čo chýba](#kým-nie-je-súhlas)).
 
-## Vyskúšaj za 2 minúty
+## Vyskúšaj si to
 
-Netreba účet, databázu ani kľúče. Stačí Node.js (otestované na verzii 24).
+Netreba účet, databázu ani kľúče. Prvé spustenie trvá približne 5 až 10 minút, väčšinou sa iba čaká. Ďalšie sú hneď.
 
-```bash
-git clone https://github.com/Richie11747/fi-bratislava-hackathon.git
-cd fi-bratislava-hackathon
-npm install
-npm run demo
-```
+1. Nainštaluj [Node.js](https://nodejs.org), verziu 24 (LTS).
+2. Na tejto stránke klikni na zelené tlačidlo **Code → Download ZIP** a súbor rozbaľ.
+3. Otvor v rozbalenom priečinku terminál. Je to priečinok, v ktorom vidíš súbor `package.json`.
+   - **Windows:** klikni pravým na prázdne miesto a vyber **Otvoriť v termináli**.
+   - **Mac:** napíš do Terminálu `cd ` s medzerou, potiahni doň priečinok a stlač Enter.
+4. Spusti jediný príkaz. Sám stiahne, čo treba, a ukážku pripraví:
 
-Otvor http://localhost:3130. Dáta sú vymyslené, e-maily sa neposielajú a sprievodca dole ťa prevedie celým príbehom za účastníčku, porotcu, hostiteľa aj organizátorku.
+   ```bash
+   npm run demo
+   ```
+
+5. Keď sa objaví „Ukážka beží“, otvor http://localhost:3130.
+
+Lišta dole ťa prevedie celým príbehom v 11 krokoch (asi 10 minút) a sama ťa prihlási ako správnu osobu. Ľudia a projekty sú vymyslení, e-maily sa neposielajú a všetko ostáva v tvojom počítači. Ukážku vypneš v termináli cez `Ctrl+C`.
+
+<details>
+<summary><strong>Keď to nejde</strong></summary>
+
+- **„npm nie je rozpoznaný“ alebo „command not found“:** Node.js ešte nie je nainštalovaný, alebo treba terminál zavrieť a otvoriť znova.
+- **Windows píše „running scripts is disabled“:** spusti `npm.cmd run demo`.
+- **„Could not read package.json“:** terminál je v inom priečinku. ZIP po rozbalení často vytvorí priečinok v priečinku, treba ten vnútorný.
+- **„Port 3130 je obsadený“:** ukážka už beží v inom okne.
+- **Uzávierka v ukážke už prešla:** beží dlhšie než deň. Klikni v lište na **Odznova**.
+
+</details>
 
 ## Čo vie
 
