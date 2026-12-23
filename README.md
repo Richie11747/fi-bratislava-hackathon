@@ -1,5 +1,7 @@
 # FI Bratislava Hackathon
 
+[![Kontrola](https://github.com/Richie11747/fi-bratislava-hackathon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Richie11747/fi-bratislava-hackathon/actions/workflows/ci.yml)
+
 Web pre víkendový online hackathon: od registrácie a hľadania tímu cez odovzdanie projektu a hodnotenie poroty až po výsledky a certifikát. Všetko na jednom mieste, po slovensky, pre mobil aj počítač.
 
 _A web platform for running an online hackathon end to end: registration, teams, submissions, judging, live leaderboard and certificates. The interface and docs are in Slovak._
