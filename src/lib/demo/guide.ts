@@ -55,7 +55,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     title: "Porota",
     persona: JUDGE,
     path: "/judge/fi-bratislava-hackathon",
-    todo: "Oboduj 4 kritériá a ulož. Prejdi tak všetky tri projekty, neohodnotený má 0 bodov.",
+    todo: "Oboduj 4 kritériá a ulož. Prejdi tak všetky projekty, neohodnotený má 0 bodov.",
   },
   {
     title: "Leaderboard na plátno",
