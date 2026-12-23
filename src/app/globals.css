@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+@import "../styles/dawn.css";
+
+/* Values live in src/styles/tokens.css; this file maps them to Tailwind v4 utilities. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-spark: var(--spark);
+  --color-ember: var(--ember);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-line: var(--panel-line);
+  --color-panel-muted: var(--panel-muted);
+  --color-status-open: var(--status-open);
+  --color-status-live: var(--status-live);
+  --color-status-judging: var(--status-judging);
+  --color-status-done: var(--status-done);
+  --color-spark-soft: var(--spark-soft);
+  --color-spark-soft-foreground: var(--spark-soft-foreground);
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Type scale */
+  --text-display: 8.75rem;
+  --text-display--line-height: 0.9;
+  --text-h1: 5.25rem;
+  --text-h1--line-height: 0.9;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.1;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.2;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-mono-label: 0.75rem;
+  --text-mono-label--line-height: 1;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: var(--radius);
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --animate-line-up: line-up 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  --animate-fade: rise 0.8s ease both;
+  --animate-bar: bar 1s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+
+  @keyframes line-up {
+    from {
+      transform: translateY(135%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(134 200 90 / 0.7);
+    }
+    100% {
+      box-shadow: 0 0 0 10px rgb(134 200 90 / 0);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-dvh bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Headings and big numbers: Inter 600, tight */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Quiet label above a heading or a number */
+@utility type-label {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+/* Raised surface of the admin and account cards */
+@utility glass {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* What happens right now: green light from the left edge, as in the list of hackathons */
+@utility now-glow {
+  background-image: linear-gradient(90deg, rgb(134 200 90 / 0.16), rgb(134 200 90 / 0) 80%);
+}
+
+/* The one box that matters most (prize, first place): the sun coming up from its lower edge */
+@utility sunrise {
+  background: radial-gradient(90% 110% at 50% 125%, rgb(134 200 90 / 0.42), rgb(134 200 90 / 0.08) 60%, transparent 85%)
+    var(--panel);
+  border: 1px solid var(--border);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Underline that retracts on hover (secondary link) */
+@utility link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.3s ease;
+  &:hover {
+    background-size: 0 1px;
+  }
+}
+
+/* Card that lifts a little on hover */
+@utility lift {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Scroll reveal (components/marketing/reveal.tsx): only elements below the fold are hidden, after JS runs */
+[data-reveal] {
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}

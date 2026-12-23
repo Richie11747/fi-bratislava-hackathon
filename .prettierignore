@@ -1,0 +1,15 @@
+node_modules
+.next*
+.demo-data
+test-results
+playwright-report
+design
+drizzle/meta
+package-lock.json
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+.claude
+[INFO] Recording command outcome: echo
+
+[OK] Command outcome recorded

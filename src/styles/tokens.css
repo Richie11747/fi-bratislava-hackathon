@@ -1,0 +1,70 @@
+/*
+ * DESIGN TOKENS: the single source of truth for how the app looks (direction "Zelený úsvit").
+ * Night with the sun behind a planet's rim, lit in Founder Institute green: forest panels, lime for the main action.
+ * Colors only through these tokens; names say what a colour is for, so a redesign changes this file and not the
+ * components. The scene and its motion live in dawn.css.
+ */
+:root {
+  --spark: #9ad15b; /* the sun, FI lime: progress, what happens now, main button, the dot in the logo */
+  --ember: #c9e8a3; /* its light: small highlights and quiet green text */
+  --ink: #0a140d; /* text on spark, ember and paper */
+  --paper: #f4f7f1; /* text, certificate */
+  --panel: #0b130e; /* raised surface */
+  --panel-line: #26332a; /* tracks of progress bars, lines on a panel */
+  --panel-muted: #a0aca2; /* quiet text on a panel */
+  --spark-soft: #16280f; /* tinted box for a good state */
+  --spark-soft-foreground: #d6efb8;
+
+  /* Dot of a hackathon's status; the label always stands next to it */
+  --status-open: #30d158;
+  --status-live: #ff9f0a;
+  --status-judging: #64d2ff;
+  --status-done: #636366;
+
+  --background: #050a07;
+  --foreground: var(--paper);
+  --card: #0b130e;
+  --card-foreground: var(--paper);
+  --popover: #141d17;
+  --popover-foreground: var(--paper);
+  --primary: var(--spark);
+  --primary-foreground: var(--ink);
+  --secondary: #17211a;
+  --secondary-foreground: var(--paper);
+  --muted: #121a15;
+  --muted-foreground: #a0aca2;
+  --accent: var(--ember);
+  --accent-foreground: var(--ink);
+  --destructive: #ff6961;
+  --success: #30d158;
+  --warning: #ffd60a;
+  --border: #1f2a23;
+  --input: #6b786e; /* 3:1 against the background: the edge of a field must be visible */
+  --ring: var(--paper);
+
+  /* Shape and effects */
+  --radius: 0.75rem;
+  --grid-line: rgb(245 245 247 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 10px 28px -8px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 24px 60px -16px rgb(0 0 0 / 0.8);
+}
+
+/* The forest green panel of the first FI design: bands on info pages, projector, side of the paper certificate */
+.dark {
+  --background: #10281a;
+  --foreground: var(--paper);
+  --muted-foreground: #a9c2ae;
+  --card: #17351f;
+  --muted: #17351f;
+  --border: #2d4d37;
+  --input: #7d9684;
+}
+
+/* The printed certificate: ink on paper */
+.paper {
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --muted-foreground: #55555a;
+  --border: #d2d2d7;
+}

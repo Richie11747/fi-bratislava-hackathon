@@ -1,0 +1,1 @@
+ALTER TABLE "hackathons" ADD COLUMN IF NOT EXISTS "discord_url" text;
